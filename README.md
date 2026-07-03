@@ -1,6 +1,6 @@
-# Jabra Mic Mute for macOS
+# Jabra Evolve Mute Button Remapper for macOS
 
-**Make the mute button on your Jabra headset mute your Mac's microphone system-wide, and control Apple Music with the multifunction button.** A tiny, native, open-source macOS menu bar app; no drivers, no Jabra Direct, no Electron.
+**Remap the mute button on your Jabra Evolve / Evolve2 headset to mute your Mac's microphone system-wide, and control Apple Music with the multifunction button.** A tiny, native, open-source macOS menu bar app (the app itself is called "Jabra Mic Mute"); no drivers, no Jabra Direct, no Electron.
 
 If you've searched for "Jabra mute button not working on Mac", "mute microphone from headset macOS", "Jabra Evolve2 mute sync", or "remap Jabra headset buttons on Mac", this is the fix. Outside of softphones like Microsoft Teams or Zoom, the mute button on Jabra USB headsets does nothing on macOS. This app makes it work everywhere: Google Meet, Slack huddles, FaceTime, Discord, OBS, or any app using the microphone.
 
