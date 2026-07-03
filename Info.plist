@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>CFBundleExecutable</key>
+	<string>JabraMicMute</string>
+	<key>CFBundleIdentifier</key>
+	<string>com.saifhassan.jabramicmute</string>
+	<key>CFBundleName</key>
+	<string>Jabra Mic Mute</string>
+	<key>CFBundleDisplayName</key>
+	<string>Jabra Mic Mute</string>
+	<key>CFBundlePackageType</key>
+	<string>APPL</string>
+	<key>CFBundleIconFile</key>
+	<string>AppIcon</string>
+	<key>CFBundleShortVersionString</key>
+	<string>1.0</string>
+	<key>CFBundleVersion</key>
+	<string>1</string>
+	<key>LSMinimumSystemVersion</key>
+	<string>13.0</string>
+	<key>LSUIElement</key>
+	<true/>
+	<key>NSInputMonitoringUsageDescription</key>
+	<string>Jabra Mic Mute watches the mute button on your Jabra headset so it can toggle the Mac microphone.</string>
+	<key>NSAppleEventsUsageDescription</key>
+	<string>Jabra Mic Mute controls Apple Music playback when you press the headset's multifunction button.</string>
+</dict>
+</plist>
