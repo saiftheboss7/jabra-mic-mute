@@ -4,7 +4,7 @@ set -euo pipefail
 cd "$(dirname "$0")"
 
 APP="build/Jabra Mic Mute.app"
-TARGET="$(uname -m)-apple-macos13.0"
+HOST_TARGET="$(uname -m)-apple-macos13.0"
 
 rm -rf build
 mkdir -p "$APP/Contents/MacOS" "$APP/Contents/Resources"
@@ -12,13 +12,17 @@ mkdir -p "$APP/Contents/MacOS" "$APP/Contents/Resources"
 # App icon: generated once, then cached in assets/
 if [ ! -f assets/AppIcon.icns ]; then
   mkdir -p assets build/iconwork
-  swiftc -O -target "$TARGET" tools/makeicon.swift -o build/iconwork/makeicon
+  swiftc -O -target "$HOST_TARGET" tools/makeicon.swift -o build/iconwork/makeicon
   build/iconwork/makeicon build/iconwork/AppIcon.iconset
   iconutil -c icns build/iconwork/AppIcon.iconset -o assets/AppIcon.icns
 fi
 cp assets/AppIcon.icns "$APP/Contents/Resources/AppIcon.icns"
 
-swiftc -O -target "$TARGET" Sources/main.swift -o "$APP/Contents/MacOS/JabraMicMute"
+# Universal binary (Apple Silicon + Intel)
+swiftc -O -target arm64-apple-macos13.0 Sources/main.swift -o build/JabraMicMute-arm64
+swiftc -O -target x86_64-apple-macos13.0 Sources/main.swift -o build/JabraMicMute-x86_64
+lipo -create -output "$APP/Contents/MacOS/JabraMicMute" \
+  build/JabraMicMute-arm64 build/JabraMicMute-x86_64
 cp Info.plist "$APP/Contents/Info.plist"
 
 # Prefer the self-signed "JabraMicMute Signing" cert: it gives the app a
